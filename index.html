@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Mom 💗</title>
+<title>Merry Christmas Mom 🎄💗</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -29,6 +29,8 @@
     border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
   .frame h1{font-size:clamp(48px,9vw,92px);color:var(--pink-dark);margin-bottom:24px;text-shadow:0 2px 0 #fff;
     animation:floatY 4s ease-in-out infinite}
+  .snow{position:absolute;top:-20px;color:#f8bbd0;pointer-events:none;animation:snowfall linear infinite}
+  @keyframes snowfall{to{transform:translateY(110vh) rotate(360deg)}}
   .doodle-gift{position:absolute;left:6%;bottom:8%;width:clamp(80px,12vw,140px);opacity:.85}
   .doodle-balloon{position:absolute;right:7%;top:10%;width:clamp(60px,9vw,110px);opacity:.85;animation:floatY 5s ease-in-out infinite}
 
@@ -91,6 +93,9 @@
   .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:3px;color:#c2708f;
     animation:floatY 2.2s infinite}
   .balloon{position:absolute;bottom:-160px;width:70px;animation:rise linear infinite}
+  .balloon{z-index:0;opacity:.55}
+  .hero > *:not(.balloon){position:relative;z-index:1}
+  .hero .scroll-cue{position:absolute}
   @keyframes rise{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-60vh) rotate(4deg)}100%{transform:translateY(-130vh) rotate(-4deg)}}
   @keyframes shine{to{background-position:250% center}}
 
@@ -203,20 +208,22 @@
 <!-- ================= ENVELOPE INTRO ================= -->
 <div id="intro">
   <div class="frame">
-    <svg class="doodle-balloon" viewBox="0 0 100 160" fill="none" stroke="#d81b60" stroke-width="2">
-      <ellipse cx="50" cy="45" rx="32" ry="40" fill="#fde4ec"/>
-      <path d="M45 85 L55 85 L50 92 Z" fill="#fde4ec"/>
-      <path d="M50 92 C 40 110, 60 125, 50 158"/>
-      <path d="M35 30 C 38 22, 44 18, 50 17" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <svg class="doodle-balloon" viewBox="0 0 100 160" fill="none" stroke="#d81b60" stroke-width="2" stroke-linejoin="round">
+      <path d="M50 18 L80 62 L64 62 L88 100 L68 100 L94 138 L6 138 L32 100 L12 100 L36 62 L20 62 Z" fill="#fde4ec"/>
+      <rect x="43" y="138" width="14" height="16" fill="#fff5f8"/>
+      <path d="M50 4 l3.5 7.5 8 1 -6 5.5 1.5 8 -7-4 -7 4 1.5-8 -6-5.5 8-1z" fill="#f3d27a" stroke="#d4a24c"/>
+      <circle cx="40" cy="80" r="3.5" fill="#f06292" stroke="none"/><circle cx="62" cy="90" r="3.5" fill="#d4a24c" stroke="none"/>
+      <circle cx="34" cy="120" r="3.5" fill="#d4a24c" stroke="none"/><circle cx="58" cy="124" r="3.5" fill="#f06292" stroke="none"/>
+      <circle cx="52" cy="54" r="3" fill="#f06292" stroke="none"/><circle cx="76" cy="128" r="3" fill="#f06292" stroke="none"/>
     </svg>
 
-    <h1 class="script">Happy Early Birthday!</h1>
+    <h1 class="script">Merry Christmas!</h1>
 
     <div class="envelope-wrap" id="envelope" role="button" aria-label="Open the envelope" tabindex="0">
       <div class="env-back"></div>
       <div class="letter">
-        <div class="script">For You, Mom</div>
-        <p>With all my love</p>
+        <div class="script">Merry Christmas, Mom</div>
+        <p>A surprise is inside…</p>
       </div>
       <div class="env-front">
         <svg viewBox="0 0 300 200" preserveAspectRatio="none">
@@ -256,11 +263,11 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="eyebrow">20th of June · A day to celebrate</div>
+    <div class="eyebrow">A Christmas gift for your birthday · 20th of June</div>
     <div class="big">Happy Early Birthday</div>
     <div class="mom">MOM</div>
     <p class="serif" style="font-style:italic;font-size:clamp(17px,2.6vw,24px);color:#ad1457;margin-top:18px;max-width:620px">You deserve the whole world and nothing but the best 💗</p>
-    <div class="date-pill">🎂 &nbsp;20 · 06 · 2026 &nbsp;🌸</div>
+    <div class="date-pill">🎂 &nbsp;20 · 06 · 2027 &nbsp;🌸</div>
     <div class="scroll-cue">SCROLL ✦ ↓</div>
   </section>
 
@@ -292,7 +299,7 @@
     <div class="paper reveal">
       <p>Happy early birthday to the most amazing woman I know. 💗 You deserve the whole world and nothing but the best.</p>
       <p>Thank you for every hug, every prayer, every late night and every early morning. Thank you for believing in me before I believed in myself. Everything good in me, I learned from you.</p>
-      <p>Today is all about you. You deserve to be spoiled, to rest, to laugh until your cheeks hurt, and to feel just how loved you are. So I planned a little something special…</p>
+      <p>This Christmas, my gift to you is really a birthday gift — because you deserve to be spoiled, to rest, to laugh until your cheeks hurt, and to feel just how loved you are. So I planned a little something special for your big day…</p>
       <p>Scroll down — your gift is waiting. 🎁</p>
       <div class="sign">Forever your baby</div>
     </div>
@@ -329,7 +336,7 @@
             <div class="grid">
               <div><div class="lbl">Passenger</div><div class="val">MOM 💗</div></div>
               <div><div class="lbl">Flight</div><div class="val">JM 8020</div></div>
-              <div><div class="lbl">Date</div><div class="val hl">Thu, 18 Jun 2026</div></div>
+              <div><div class="lbl">Date</div><div class="val hl">Fri, 18 Jun 2027</div></div>
               <div><div class="lbl">Departs</div><div class="val">09:30</div></div>
               <div><div class="lbl">Arrives</div><div class="val">10:35</div></div>
               <div><div class="lbl">Boarding</div><div class="val">08:50</div></div>
@@ -344,7 +351,7 @@
           <div><div class="lbl" style="margin-top:0">Seat</div><div class="seat">1A</div></div>
           <div><div class="lbl">Booking Ref</div><div class="val">MOM20B</div></div>
           <div><div class="lbl">From → To</div><div class="val">NBO → MYD</div></div>
-          <div><div class="lbl">Date</div><div class="val">18 JUN 2026</div></div>
+          <div><div class="lbl">Date</div><div class="val">18 JUN 2027</div></div>
           <div class="barcode"></div>
         </div>
       </div>
@@ -507,6 +514,16 @@ musicBtn.addEventListener('click',()=>{
   if(musicOn){ musicOn=false; clearTimeout(musicTimer); musicBtn.textContent='🔇'; }
   else startMusic();
 });
+
+/* ---------- Snow on envelope page ---------- */
+const frame = document.querySelector('.frame');
+for(let i=0;i<26;i++){
+  const f=document.createElement('span'); f.className='snow'; f.textContent=Math.random()<.5?'❄':'✦';
+  f.style.left=Math.random()*100+'%'; f.style.fontSize=(10+Math.random()*16)+'px';
+  f.style.opacity=.4+Math.random()*.5;
+  f.style.animationDuration=(8+Math.random()*10)+'s'; f.style.animationDelay=(-Math.random()*18)+'s';
+  frame.appendChild(f);
+}
 
 /* ---------- Open envelope ---------- */
 const env = document.getElementById('envelope');
