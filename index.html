@@ -486,34 +486,56 @@ for(let i=0;i<9;i++){
   hero.appendChild(b);
 }
 
-/* ---------- Soft music (generated, no file needed) ---------- */
-let audioCtx, musicOn=false, musicTimer;
+/* ---------- Soft music (generated, no file needed) ----------
+   The tune is rendered once into a WAV and played through an <audio>
+   element: this works inside sandboxed frames and on iPhones even when
+   the silent switch is on (Web Audio oscillators are muted there). */
 const MELODY = [ // Happy Birthday tune
   [392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],
   [392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],
   [392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],
   [698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2.5]];
-function playMelody(){
-  if(!musicOn) return;
-  const beat = .42; let t = audioCtx.currentTime+.1;
+function melodyWavUrl(){
+  const rate=22050, beat=.42, tail=1.5;
+  const total=MELODY.reduce((a,[,d])=>a+d,0)*beat+tail;
+  const n=Math.ceil(total*rate), pcm=new Float32Array(n);
+  let t=0;
   MELODY.forEach(([f,d])=>{
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type='sine'; o.frequency.value=f;
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.03); g.gain.exponentialRampToValueAtTime(.001,t+d*beat*1.2);
-    o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t+d*beat*1.3);
-    t += d*beat;
+    const len=d*beat*1.3, s0=Math.floor(t*rate), sn=Math.floor(len*rate);
+    for(let i=0;i<sn && s0+i<n;i++){
+      const x=i/rate, att=Math.min(1,x/.03), dec=Math.exp(-x*4/(d*beat*1.2));
+      const w=Math.sin(2*Math.PI*f*x)+.25*Math.sin(4*Math.PI*f*x);
+      pcm[s0+i]+=.28*att*dec*w;
+    }
+    t+=d*beat;
   });
-  musicTimer = setTimeout(playMelody,(t-audioCtx.currentTime+1.5)*1000);
+  const buf=new ArrayBuffer(44+n*2), v=new DataView(buf);
+  const str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  str(0,'RIFF');v.setUint32(4,36+n*2,true);str(8,'WAVE');str(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  str(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const c=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,c*32767,true);}
+  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
 }
+const music = new Audio(melodyWavUrl());
+music.loop = true; music.preload = 'auto'; music.setAttribute('playsinline','');
+let musicOn = false;
 const musicBtn = document.getElementById('musicBtn');
+function setMusicIcon(){ musicBtn.textContent = musicOn ? '🎵' : '🔇'; }
 function startMusic(){
-  try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){ return; }
-  musicOn = true; musicBtn.textContent='🎵'; playMelody();
+  musicOn = true; setMusicIcon();
+  const p = music.play();
+  if(p && p.catch) p.catch(()=>{ musicOn=false; setMusicIcon(); });
 }
-musicBtn.addEventListener('click',()=>{
-  if(musicOn){ musicOn=false; clearTimeout(musicTimer); musicBtn.textContent='🔇'; }
-  else startMusic();
-});
+function stopMusic(){ musicOn=false; music.pause(); setMusicIcon(); }
+musicBtn.addEventListener('click',()=>{ musicOn ? stopMusic() : startMusic(); });
+/* If the browser blocked the first try, start on the next tap anywhere. */
+document.addEventListener('pointerdown', e=>{
+  if(opened && !musicOn && music.paused && !musicBtn.contains(e.target) && !userMuted) startMusic();
+}, true);
+let userMuted = false;
+musicBtn.addEventListener('click',()=>{ userMuted = !musicOn; });
 
 /* ---------- Snow on envelope page ---------- */
 const frame = document.querySelector('.frame');
