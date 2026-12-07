@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer;border:0}
 @keyframes twinkle{50%{opacity:.35}}
 
 /* clue tags */
-.string{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.string{position:relative;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:860px;margin-inline:auto}
 .string::before{content:"";position:absolute;left:-5vw;right:-5vw;top:6px;height:2px;background:var(--gold);opacity:.5}
 .tag{position:relative;padding:34px 14px 18px;min-height:190px;background:var(--card);color:var(--cink);border-radius:10px 10px 16px 16px;
   clip-path:polygon(18% 0,82% 0,100% 14%,100% 100%,0 100%,0 14%);text-align:center;transition:transform .3s,background .3s}
@@ -124,7 +124,6 @@ button{font:inherit;cursor:pointer;border:0}
   .string{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:28px}
   .tag{min-height:112px;padding:28px 8px 10px}.tag .n{font-size:26px}.tag .txt{font-size:15px}
   .band.scene{padding-block:32px}
-  .string .tag:last-child{grid-column:1/-1;width:60%;justify-self:center}
   .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ticket{grid-template-columns:minmax(0,1fr)}
   .stub{border-left:0;border-top:2px dashed #c9cfc9;flex-direction:row;flex-wrap:wrap;gap:10px 26px}
@@ -175,7 +174,7 @@ button{font:inherit;cursor:pointer;border:0}
 
 <section class="band scene" id="clues">
   <div class="wrap">
-    <h2>Five clues from the North Pole</h2>
+    <h2>Four clues from the North Pole</h2>
     <p class="lead">Tap each gift tag to read it. Santa wrote them himself.</p>
     <div class="string" id="tags"></div>
     <div class="nav"><button class="btn" data-go="guess">I'm ready to guess →</button></div>
@@ -277,7 +276,7 @@ const LIGHTS=[[170,120,'#ff5a6e'],[228,150,'#ffd45c'],[150,230,'#7fd3ff'],[245,2
 $('lights').innerHTML = LIGHTS.map(([x,y,c])=>`<circle class="glow" cx="${x}" cy="${y}" r="9" fill="${c}"/><circle cx="${x-3}" cy="${y-3}" r="3" fill="#fff" opacity=".7"/>`).join('');
 
 /* ---------- clues ---------- */
-const CLUES=["It's far too big to fit under the tree.","You'll want your sunglasses.","It has wings, but it isn't an angel.","You can almost hear the waves.","It begins on the 18th of June."];
+const CLUES=["It's far too big to fit under the tree.","You'll want your sunglasses.","It has wings, but it isn't an angel.","You can almost hear the waves."];
 $('tags').innerHTML = CLUES.map((c,i)=>`<button class="tag" aria-label="Clue ${i+1}"><span class="n">Clue ${i+1}</span><span class="hid">Tap to open</span><span class="txt">${c}</span></button>`).join('');
 $('tags').addEventListener('click',e=>{const t=e.target.closest('.tag'); if(t){ t.classList.add('open'); t.removeAttribute('aria-label'); }});
 
@@ -332,7 +331,7 @@ const CHOICES=[
   ["Cosy socks","Not socks. Santa has standards!"],
   ["A spa day","Warm… there will be lots of relaxing. Think bigger!"],
   ["Pots and pans","Absolutely not. No chores this Christmas."],
-  ["A trip to the coast",null],
+  ["A new handbag","Ooh, stylish! But no, think much bigger."],
   ["A puppy","Cute guess, but no. Nothing to walk at 6 a.m."]];
 $('choices').innerHTML = CHOICES.map(([c],i)=>`<button class="choice" data-i="${i}">${c}</button>`).join('');
 let wrong=0;
