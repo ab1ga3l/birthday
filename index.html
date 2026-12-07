@@ -15,13 +15,18 @@
    LAYOUT: one column of scenes: tree, clue tags, guess, Santa, ticket, letter */
 :root{--pine:#0d2a20;--pine2:#143a2c;--snow:#f6f4ee;--berry:#c8102e;--berry2:#9e0c24;--gold:#e8b84a;--ink:#f3efe6;--mute:#b9cfc4;--card:#fbfaf6;--cink:#22312b}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth}
+h1:focus,h2:focus{outline:none}
 body{background:var(--pine);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,.xmas{font-family:'Mountains of Christmas',Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(36px,6vw,52px);color:var(--gold)}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:5}
 .band{position:relative;z-index:6;padding:clamp(48px,7vw,96px) max(5vw,16px);text-align:center}
-.wrap{max-width:1000px;margin:0 auto}
+.wrap{max-width:1000px;margin:0 auto;width:100%}
+.scene{min-height:100svh}.band.scene{padding-block:clamp(24px,5vh,64px)}.scene:not(.active){display:none!important}
+.scene.active{display:flex;flex-direction:column;justify-content:center;animation:sceneIn .7s ease both}
+#intro.scene.active{display:grid}
+@keyframes sceneIn{from{opacity:0;transform:translateY(24px)}}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(18px,3.5vh,34px)}
 .lead{max-width:600px;margin:14px auto 0;color:var(--mute)}
 button{font:inherit;cursor:pointer;border:0}
 .btn{min-height:48px;padding:12px 28px;border-radius:999px;background:var(--berry);color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 0 var(--berry2);transition:transform .15s,box-shadow .15s}
@@ -36,7 +41,7 @@ button{font:inherit;cursor:pointer;border:0}
 #intro h1{font-size:clamp(52px,9vw,104px);color:var(--snow)}
 #intro h1 span{color:var(--gold);display:block}
 #intro p{margin:18px 0 28px;color:var(--mute);max-width:440px}
-.tree{width:100%;max-width:460px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.tree{width:100%;max-width:460px;max-height:78svh;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
 .tree .glow{animation:twinkle 2.4s ease-in-out infinite}
 .tree .glow:nth-of-type(3n){animation-delay:-.8s}.tree .glow:nth-of-type(3n+1){animation-delay:-1.6s}
 @keyframes twinkle{50%{opacity:.35}}
@@ -84,9 +89,7 @@ button{font:inherit;cursor:pointer;border:0}
 .close{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;z-index:2}
 
 /* ticket */
-#trip{display:none}#trip.show{display:block;animation:rise .8s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.ticket{max-width:880px;margin:34px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--card);color:var(--cink);border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.ticket{max-width:880px;margin:clamp(18px,3vh,34px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--card);color:var(--cink);border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.4)}
 .t-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;background:repeating-linear-gradient(-45deg,var(--berry) 0 18px,#d9223f 18px 36px);color:#fff}
 .t-head .xmas{font-size:28px}
 .t-head small{font-weight:800;font-size:13px;text-align:right}
@@ -106,11 +109,11 @@ button{font:inherit;cursor:pointer;border:0}
 .bars{margin-top:auto;height:54px;background:repeating-linear-gradient(90deg,var(--cink) 0 2px,transparent 2px 4px,var(--cink) 4px 7px,transparent 7px 9px,var(--cink) 9px 10px,transparent 10px 13px)}
 
 /* letter */
-.paper{max-width:660px;margin:30px auto 0;padding:40px clamp(22px,5vw,44px);background:var(--card);color:var(--cink);border-radius:8px;text-align:left;
+.paper{max-width:660px;margin:22px auto 0;padding:clamp(22px,4vh,36px) clamp(20px,5vw,40px);font-size:16px;line-height:1.55;background:var(--card);color:var(--cink);border-radius:8px;text-align:left;
   box-shadow:0 24px 50px rgba(0,0,0,.35);border-top:10px solid var(--berry)}
-.paper p+p{margin-top:14px}
-.paper .sign{margin-top:18px;text-align:right;font-family:'Mountains of Christmas',serif;font-size:34px;color:var(--berry)}
-footer{position:relative;z-index:6;padding:30px;text-align:center;color:var(--mute);font-size:14px}
+.paper p+p{margin-top:10px}
+.paper .sign{margin-top:8px;text-align:right;font-family:'Mountains of Christmas',serif;font-size:34px;color:var(--berry)}
+.foot{margin-top:22px;color:var(--mute);font-size:14px}
 
 #musicBtn{position:fixed;right:16px;bottom:16px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--snow);font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.35);display:none}
 
@@ -118,12 +121,20 @@ footer{position:relative;z-index:6;padding:30px;text-align:center;color:var(--mu
   #intro{grid-template-columns:minmax(0,1fr);text-align:center;gap:10px;padding-top:40px}
   #intro .copy{text-align:center}#intro p{margin-inline:auto}
   .tree{max-width:300px;grid-row:2}
-  .string{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .string{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:28px}
+  .tag{min-height:112px;padding:28px 8px 10px}.tag .n{font-size:26px}.tag .txt{font-size:15px}
+  .band.scene{padding-block:32px}
   .string .tag:last-child{grid-column:1/-1;width:60%;justify-self:center}
   .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ticket{grid-template-columns:minmax(0,1fr)}
   .stub{border-left:0;border-top:2px dashed #c9cfc9;flex-direction:row;flex-wrap:wrap;gap:10px 26px}
-  .bars{flex-basis:100%}
+  .bars{display:none}
+  .stub{padding:14px 20px}.stub .seat{font-size:20px}
+  .t-head{padding:12px 20px}.t-body{padding:16px 20px}.facts{gap:10px;margin-top:14px}.note{margin-top:12px;padding:10px 12px;font-size:14px}
+  .lead{margin-top:8px;font-size:16px}
+  #intro{gap:0;padding-top:24px}#intro p{margin:12px auto 18px}.tree{max-height:40svh}
+  .paper{font-size:15px}.paper .sign{font-size:28px}
+  #letter .nav .btn,#trip .nav .btn{min-height:44px;padding:10px 20px;font-size:16px}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .santa-box{grid-template-columns:minmax(0,1fr);justify-items:center}
   .santa-fig{width:150px;grid-row:2}
@@ -136,7 +147,7 @@ footer{position:relative;z-index:6;padding:30px;text-align:center;color:var(--mu
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<section class="band" id="intro">
+<section class="band scene active" id="intro">
   <div class="copy">
     <h1>Merry Christmas, <span>Mom</span></h1>
     <p>There's a present for you this year, but it's far too big to fit under the tree. Can you guess what it is?</p>
@@ -162,26 +173,27 @@ footer{position:relative;z-index:6;padding:30px;text-align:center;color:var(--mu
   </svg>
 </section>
 
-<section class="band" id="clues">
+<section class="band scene" id="clues">
   <div class="wrap">
     <h2>Five clues from the North Pole</h2>
     <p class="lead">Tap each gift tag to read it. Santa wrote them himself.</p>
     <div class="string" id="tags"></div>
+    <div class="nav"><button class="btn" data-go="guess">I'm ready to guess →</button></div>
   </div>
 </section>
 
-<section class="band guess" id="guess">
+<section class="band guess scene" id="guess">
   <div class="wrap">
     <h2>So, what's your guess?</h2>
     <p class="lead">Pick one or type your own. Santa is listening.</p>
     <div class="choices" id="choices"></div>
     <form class="own" id="own"><input id="ownIn" type="text" placeholder="I think it's…" aria-label="Type your own guess" autocomplete="off"><button class="btn" type="submit">Guess</button></form>
     <p id="reply" aria-live="polite"></p>
-    <button class="btn ghost giveup" id="giveup">Santa, just tell me!</button>
+    <div class="nav"><button class="btn ghost" data-go="clues">← See the clues again</button><button class="btn ghost" id="giveup">Santa, just tell me!</button></div>
   </div>
 </section>
 
-<section class="band" id="trip">
+<section class="band scene" id="trip">
   <div class="wrap">
     <h2>Pack your bags, Mom ✈️</h2>
     <p class="lead">Sun, sea and slow mornings on the coast. Here's your ticket from Santa.</p>
@@ -209,10 +221,11 @@ footer{position:relative;z-index:6;padding:30px;text-align:center;color:var(--mu
         <div class="bars"></div>
       </div>
     </div>
+    <div class="nav"><button class="btn" data-go="letter">Read my letter 💌</button></div>
   </div>
 </section>
 
-<section class="band guess" id="letter">
+<section class="band guess scene" id="letter">
   <h2>Dear Mom</h2>
   <div class="paper">
     <p>Merry Christmas to the most amazing woman I know. You deserve the whole world and nothing but the best.</p>
@@ -220,9 +233,9 @@ footer{position:relative;z-index:6;padding:30px;text-align:center;color:var(--mu
     <p>This year I didn't want to give you something to unwrap and put away. I wanted to give you time: to rest, to laugh until your cheeks hurt, to watch the ocean and feel just how loved you are.</p>
     <div class="sign">Forever your baby</div>
   </div>
+  <div class="nav"><button class="btn ghost" data-go="trip">← My ticket</button><button class="btn" id="again">Play again 🎄</button></div>
+  <p class="foot">Made with love for Mom · Christmas 2026</p>
 </section>
-
-<footer>Made with love for Mom · Christmas 2026</footer>
 
 <div id="santa" role="dialog" aria-modal="true" aria-labelledby="santaTitle">
   <button class="close" id="santaClose" aria-label="Close">×</button>
@@ -268,6 +281,11 @@ const CLUES=["It's far too big to fit under the tree.","You'll want your sunglas
 $('tags').innerHTML = CLUES.map((c,i)=>`<button class="tag" aria-label="Clue ${i+1}"><span class="n">Clue ${i+1}</span><span class="hid">Tap to open</span><span class="txt">${c}</span></button>`).join('');
 $('tags').addEventListener('click',e=>{const t=e.target.closest('.tag'); if(t){ t.classList.add('open'); t.removeAttribute('aria-label'); }});
 
+/* ---------- screens: one at a time, no scrolling between them ---------- */
+function go(id){ document.querySelectorAll('.scene').forEach(x=>x.classList.toggle('active',x.id===id));
+  scrollTo(0,0); const h=$(id).querySelector('h1,h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
+
 /* ---------- Santa (declared before the guessing code uses it) ---------- */
 let lines=[], step=0, typing;
 const music=new Audio(), bells=new Audio();
@@ -299,7 +317,7 @@ function speak(){ if(!('speechSynthesis' in window)) { $('hear').hidden=true; re
     music.volume=.25; u.onend=u.onerror=()=>{ music.volume=.8; };
     speechSynthesis.speak(u); }catch(e){ music.volume=.8; } }
 if('speechSynthesis' in window) speechSynthesis.getVoices();
-function showTrip(){ $('trip').classList.add('show'); setTimeout(()=>$('trip').scrollIntoView({behavior:reduce?'auto':'smooth'}),60); }
+function showTrip(){ go('trip'); }
 function closeSanta(){ try{speechSynthesis.cancel();}catch(e){} music.volume=.8; $('santa').classList.remove('up','on'); showTrip(); }
 $('hear').addEventListener('click',speak);
 $('next').addEventListener('click',()=>{ step++;
@@ -364,7 +382,10 @@ function icon(){ mb.textContent=musicOn?'🎵':'🔇'; }
 function play(){ musicOn=true; icon(); const p=music.play(); if(p&&p.catch) p.catch(()=>{musicOn=false;icon();}); }
 mb.addEventListener('click',()=>{ if(musicOn){musicOn=false;music.pause();userMuted=true;icon();} else {userMuted=false;play();} });
 document.addEventListener('pointerdown',e=>{ if(started&&!musicOn&&!userMuted&&!mb.contains(e.target)) play(); },true);
-$('start').addEventListener('click',()=>{ started=true; mb.style.display='block'; play(); $('clues').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+$('start').addEventListener('click',()=>{ started=true; mb.style.display='block'; play(); go('clues'); });
+$('again').addEventListener('click',()=>{ wrong=0; $('reply').textContent='';
+  document.querySelectorAll('.tag').forEach(t=>t.classList.remove('open'));
+  document.querySelectorAll('.choice').forEach(c=>{c.classList.remove('no');c.disabled=false;}); go('clues'); });
 }
 </script>
 </body>
