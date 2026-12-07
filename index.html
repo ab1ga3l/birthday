@@ -115,25 +115,38 @@ button{font:inherit;cursor:pointer;border:0}
 .close{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;z-index:3}
 .skip{position:absolute;left:16px;top:14px;min-height:44px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px;z-index:3}
 #santa.say .skip{display:none}
+.giftpop{position:absolute;left:50%;bottom:3svh;width:min(190px,24svh);background:none;padding:0;z-index:4;
+  transform:translateX(-50%) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1);display:flex;flex-direction:column;align-items:center}
+.giftpop svg{width:100%;display:block;overflow:visible}
+#santa.gift .giftpop{transform:translateX(-50%) scale(1)}
+#santa.gift:not(.opened) .giftpop svg{animation:wiggle 1.6s ease-in-out .7s infinite}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}84%{transform:rotate(6deg)}92%{transform:rotate(-3deg)}}
+.gtap{margin-top:4px;padding:6px 14px;border-radius:999px;background:var(--berry);color:#fff;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 4px 0 var(--berry2)}
+.glid{transform-box:view-box;transform-origin:100px 80px;transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .8s}
+#santa.opened .glid{transform:translate(40px,-170px) rotate(35deg);opacity:0}
+#santa.opened .gtap{opacity:0}
+.burst{position:absolute;inset:0;pointer-events:none;z-index:5}
+.burst i{position:absolute;width:10px;height:14px;border-radius:2px;animation:pop 1.4s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 
 /* ticket */
 .ticket{max-width:880px;margin:clamp(18px,3vh,34px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) 220px;background:var(--card);color:var(--cink);border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.t-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;background:repeating-linear-gradient(-45deg,var(--berry) 0 18px,#d9223f 18px 36px);color:#fff}
-.t-head .xmas{font-size:28px}
+.t-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;background:linear-gradient(120deg,#c2185b,#e91e8c 55%,#f06aae);color:#fff}
+.t-head .air{font-weight:800;font-size:26px;letter-spacing:.3px}
 .t-head small{font-weight:800;font-size:13px;text-align:right}
 .t-body{padding:24px 26px 26px}
 .route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px}
-.code{font-weight:800;font-size:clamp(38px,7vw,56px);line-height:1;color:var(--pine)}
+.code{font-weight:800;font-size:clamp(38px,7vw,56px);line-height:1;color:#b0125f}
 .city{font-size:14px;color:#5e6f67}
 .right{text-align:right}
 .path{position:relative;height:30px;border-top:2px dashed #c9cfc9;margin-top:15px}
 .path span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:26px;background:var(--card);padding:0 6px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .lbl{font-size:13px;color:#5e6f67}
-.val{font-weight:800;font-size:17px}.val.hl{color:var(--berry)}
-.note{margin-top:20px;padding:14px 16px;border-radius:12px;background:#eef3ef;font-size:15px}
-.stub{border-left:2px dashed #c9cfc9;padding:24px 20px;background:#f3f1ea;display:flex;flex-direction:column;gap:12px}
-.stub .seat{font-weight:800;font-size:26px;line-height:1.1;color:var(--berry)}
+.val{font-weight:800;font-size:17px}.val.hl{color:#d81b78}
+.note{margin-top:20px;padding:14px 16px;border-radius:12px;background:#fdf0f6;font-size:15px}
+.stub{border-left:2px dashed #f3b6d4;padding:24px 20px;background:#fdf0f6;display:flex;flex-direction:column;gap:12px}
+.stub .seat{font-weight:800;font-size:26px;line-height:1.1;color:#d81b78}
 .bars{margin-top:auto;height:54px;background:repeating-linear-gradient(90deg,var(--cink) 0 2px,transparent 2px 4px,var(--cink) 4px 7px,transparent 7px 9px,var(--cink) 9px 10px,transparent 10px 13px)}
 
 /* letter */
@@ -167,6 +180,7 @@ button{font:inherit;cursor:pointer;border:0}
   .walker{height:min(250px,30svh)}
   .sleigh{width:56vw;left:1%}
   .bubble{top:70px}
+  .giftpop{width:min(150px,22svh)}
   #say{font-size:16px;min-height:72px}.bubble{padding:16px 18px}.bubble .xmas{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -227,7 +241,7 @@ button{font:inherit;cursor:pointer;border:0}
     <p class="lead">Sun, sea and slow mornings on the coast. Here's your ticket from Santa.</p>
     <div class="ticket">
       <div>
-        <div class="t-head"><span class="xmas">North Pole Air</span><small>Christmas gift<br>boarding pass</small></div>
+        <div class="t-head"><span class="air">✈ Jambojet</span><small>A Christmas gift<br>from Santa</small></div>
         <div class="t-body">
           <div class="route">
             <div><div class="code">NBO</div><div class="city">Nairobi</div></div>
@@ -237,7 +251,7 @@ button{font:inherit;cursor:pointer;border:0}
           <div class="facts">
             <div><div class="lbl">Passenger</div><div class="val">Veronicah Wachira</div></div>
             <div><div class="lbl">Date</div><div class="val hl">Fri, 18 June 2027</div></div>
-            <div><div class="lbl">Class</div><div class="val">Queen class 👑</div></div>
+            <div><div class="lbl">Airline</div><div class="val">Jambojet</div></div>
           </div>
           <div class="note">🌴 Bring your sunglasses and your favourite dress, and leave every worry in Nairobi.</div>
         </div>
@@ -246,23 +260,11 @@ button{font:inherit;cursor:pointer;border:0}
         <div><div class="lbl">Seat</div><div class="seat">By the window</div></div>
         <div><div class="lbl">From → to</div><div class="val">NBO → MYD</div></div>
         <div><div class="lbl">Date</div><div class="val">18 JUN 2027</div></div>
-        <div class="bars"></div>
       </div>
     </div>
-    <div class="nav"><button class="btn" data-go="letter">Read my letter 💌</button></div>
+    <div class="nav"><button class="btn" id="again">Play again 🎄</button></div>
+    <p class="foot">Merry Christmas, Mom · Made with love</p>
   </div>
-</section>
-
-<section class="band guess scene" id="letter">
-  <h2>Dear Mom</h2>
-  <div class="paper">
-    <p>Merry Christmas to the most amazing woman I know. You deserve the whole world and nothing but the best.</p>
-    <p>Thank you for every hug, every prayer, every late night and every early morning. Thank you for believing in me before I believed in myself. Everything good in me, I learned from you.</p>
-    <p>This year I didn't want to give you something to unwrap and put away. I wanted to give you time: to rest, to laugh until your cheeks hurt, to watch the ocean and feel just how loved you are.</p>
-    <div class="sign">Forever your baby</div>
-  </div>
-  <div class="nav"><button class="btn ghost" data-go="trip">← My ticket</button><button class="btn" id="again">Play again 🎄</button></div>
-  <p class="foot">Made with love for Mom · Christmas 2026</p>
 </section>
 
 <div id="santa" role="dialog" aria-modal="true" aria-labelledby="santaTitle">
@@ -323,8 +325,26 @@ button{font:inherit;cursor:pointer;border:0}
   <div class="bubble">
     <div class="xmas" id="santaTitle">Ho ho ho!</div>
     <p id="say"></p>
-    <div class="acts"><button class="btn" id="next">Tell me more</button><button class="btn ghost" id="hear">🔊 Hear Santa</button></div>
+    <div class="acts"><button class="btn ghost" id="hear">🔊 Hear Santa again</button></div>
   </div>
+
+  <button class="giftpop" id="giftpop" aria-label="Open your gift">
+    <svg viewBox="0 0 200 210" aria-hidden="true">
+      <ellipse cx="100" cy="200" rx="84" ry="9" fill="rgba(0,0,0,.18)"/>
+      <rect x="22" y="86" width="156" height="112" rx="6" fill="#c8102e"/>
+      <rect x="22" y="86" width="156" height="112" rx="6" fill="url(#gshade)"/>
+      <rect x="88" y="86" width="24" height="112" fill="#e8b84a"/>
+      <g class="glid">
+        <rect x="12" y="62" width="176" height="32" rx="6" fill="#d9223f"/>
+        <rect x="88" y="62" width="24" height="32" fill="#e8b84a"/>
+        <path d="M100 62 C 70 20, 40 40, 62 60 Z M100 62 C 130 20, 160 40, 138 60 Z" fill="#e8b84a" stroke="#c9952e" stroke-width="3"/>
+        <circle cx="100" cy="60" r="10" fill="#f3cd6a"/>
+      </g>
+      <defs><linearGradient id="gshade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+    </svg>
+    <span class="gtap">Tap to open 🎁</span>
+  </button>
+  <div class="burst" id="burst" aria-hidden="true"></div>
 </div>
 
 <button id="musicBtn" aria-label="Turn music on or off">🎵</button>
@@ -352,7 +372,7 @@ function go(id){ document.querySelectorAll('.scene').forEach(x=>x.classList.togg
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
 
 /* ---------- Santa ---------- */
-let lines=[], step=0, typing, timers=[], walkAnim;
+let typing, timers=[], walkAnim;
 const music=new Audio(), bells=new Audio();
 let musicOn=false, userMuted=false, started=false;
 const st=$('santa'), walker=$('walker');
@@ -385,8 +405,21 @@ function placeWalker(final){
   st.querySelector('.bubble').style.setProperty('--tx', Math.max(40,Math.min(innerWidth-40,end+w*.5)-Math.max(16,(innerWidth-Math.min(560,innerWidth-32))/2))+'px');
   return end-start; }
 
+const MESSAGE="Ho ho ho! Merry Christmas, <b>Veronicah Wachira</b>! You have been on the <b>nice list</b>. Now, open your gift! 🎁";
 function talk(){ st.classList.add('say'); walker.classList.remove('walking'); walker.classList.add('talk');
-  typeLine(lines[0]); speak(); $('next').focus({preventScroll:true}); }
+  typeLine(MESSAGE); speak();
+  placeGift();
+  later(reduce?0:3200,()=>{ st.classList.add('gift'); ring(); $('giftpop').focus({preventScroll:true}); }); }
+function placeGift(){ const w=walker.getBoundingClientRect(), gw=$('giftpop').offsetWidth||150, c=w.left+w.width/2;
+  let x=c+w.width*.95; if(x+gw/2>innerWidth-8) x=c-w.width*.95; x=Math.max(gw/2+8,Math.min(innerWidth-gw/2-8,x));
+  $('giftpop').style.left=x+'px'; }
+function openGift(){ if(!st.classList.contains('gift')||st.classList.contains('opened')) return;
+  st.classList.add('opened'); ring();
+  const g=$('giftpop').getBoundingClientRect(), cx0=g.left+g.width/2, cy0=g.top+g.height*.4, cols=['#e8b84a','#c8102e','#fff','#2d8a58','#ffd45c'];
+  $('burst').innerHTML=Array.from({length:reduce?0:70},(_,i)=>{ const a=Math.random()*Math.PI*2, d=120+Math.random()*260;
+    return `<i style="left:${cx0}px;top:${cy0}px;background:${cols[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-160}px;--r:${Math.random()*720}deg"></i>`; }).join('');
+  later(reduce?200:1500,closeSanta); }
+$('giftpop').addEventListener('click',openGift);
 
 function arrive(){ /* final pose, no animation */
   st.classList.add('fly','landed','out'); if(walkAnim) walkAnim.cancel();
@@ -394,12 +427,7 @@ function arrive(){ /* final pose, no animation */
 
 function openSanta(){
   if(st.classList.contains('on')) return;
-  lines=[
-    "Ho ho ho! Merry Christmas and Happy New Year!",
-    "Dear <b>Veronicah Wachira</b>, you have been on the <b>nice list</b>!",
-    "Your gift for this year is a <b>flight ticket from Nairobi to Malindi</b> on <b>18 June 2027</b>! 🌴",
-    "Ho ho ho! Merry Christmas!"];
-  step=0; $('next').textContent='Tell me more'; $('say').textContent='';
+  $('say').textContent=''; $('burst').innerHTML='';
   st.classList.add('on');
   if(reduce){ arrive(); return; }
   requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add('fly')));
@@ -420,7 +448,7 @@ function openSanta(){
 $('skip').addEventListener('click',()=>{ timers.forEach(clearTimeout); timers=[]; st.classList.add('fly'); arrive(); });
 
 /* Santa's voice: the browser's own speech, pitched low and slow */
-const SPEECH="Ho ho ho! Merry Christmas, and Happy New Year! Dear Veronicah Wachira, you have been on the nice list. And your gift for this year is a flight ticket to Malindi, on June 18th, 2027. Ho ho ho! Merry Christmas!";
+const SPEECH="Ho ho ho! Merry Christmas, Veronicah Wachira! You have been on the nice list. Now, open your gift! Ho ho ho!";
 const canSpeak='speechSynthesis' in window;
 function santaVoice(){ const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
   return vs.find(v=>/daniel|fred|ralph|google uk english male|male|david|george|guy/i.test(v.name)) || vs.find(v=>/en-GB/i.test(v.lang)) || vs[0]; }
@@ -434,12 +462,9 @@ function speak(){ if(!canSpeak){ $('hear').hidden=true; return; }
 if(canSpeak) speechSynthesis.getVoices();
 
 function resetSanta(){ timers.forEach(clearTimeout); timers=[]; clearInterval(typing); if(walkAnim) walkAnim.cancel();
-  st.classList.remove('on','fly','landed','out','say'); walker.classList.remove('walking','talk'); walker.style.opacity=''; walker.style.transform=''; }
+  st.classList.remove('on','fly','landed','out','say','gift','opened'); $('burst').innerHTML=''; walker.classList.remove('walking','talk'); walker.style.opacity=''; walker.style.transform=''; }
 function closeSanta(){ try{speechSynthesis.cancel();}catch(e){} music.volume=.8; if(musicOn && music.paused) music.play().catch(()=>{}); resetSanta(); go('trip'); }
 $('hear').addEventListener('click',speak);
-$('next').addEventListener('click',()=>{ step++;
-  if(step<lines.length){ typeLine(lines[step]); if(step===lines.length-1) $('next').textContent='Show me my ticket ✈️'; }
-  else closeSanta(); });
 $('santaClose').addEventListener('click',closeSanta);
 addEventListener('keydown',e=>{ if(e.key==='Escape' && st.classList.contains('on')) closeSanta(); });
 
